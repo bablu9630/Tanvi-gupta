@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Miss Tanvi Gupta 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #ff6eb4;
+      --pink-dark: #d63384;
+      --pink-light: #ffb3d9;
+      --bg: #fff0f6;
+      --white: #ffffff;
+      --soft: #ffe4f0;
+      --glow: rgba(255,110,180,0.45);
+    }
+
+    html, body {
+      width: 100%; min-height: 100vh;
+      background: var(--bg);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== FLOATING HEARTS BG ===== */
+    .hearts-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .hearts-bg span {
+      position: absolute; bottom: -30px; font-size: 1.4rem;
+      animation: floatUp linear infinite;
+      opacity: 0.18;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.18; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ===== PAGES ===== */
+    .page {
+      min-height: 100vh; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-start;
+      padding: 18px 14px 30px;
+      position: relative; z-index: 1;
+    }
+    .page { display: none; }
+    .page.active { display: flex; }
+
+    /* ===== TOP BADGE ===== */
+    .top-badge {
+      background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+      color: #fff; border-radius: 30px;
+      padding: 7px 18px; font-size: 0.82rem;
+      font-weight: 600; letter-spacing: 0.5px;
+      box-shadow: 0 4px 18px var(--glow);
+      margin-bottom: 10px; text-align: center;
+      animation: pulseIn 1s ease;
+    }
+    @keyframes pulseIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== GIF BOX ===== */
+    .gif-box {
+      width: 100%; max-width: 340px;
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 0 30px var(--glow), 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+      border: 3px solid var(--pink-light);
+      animation: fadeDown 0.8s ease;
+      background: var(--soft);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 180px;
+    }
+    .gif-box img {
+      width: 100%; display: block; border-radius: 18px;
+    }
+    /* Placeholder when no gif */
+    .gif-placeholder {
+      font-size: 4rem; padding: 30px;
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes fadeDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== QUESTION CARD ===== */
+    .question-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 22px 20px 28px;
+      width: 100%; max-width: 360px;
+      box-shadow: 0 8px 30px var(--glow);
+      text-align: center;
+      border: 2px solid var(--pink-light);
+      animation: fadeUp 0.9s ease;
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .frog-emoji { font-size: 2.2rem; margin-bottom: 6px; display: block; }
+
+    .question-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem; color: var(--pink-dark);
+      line-height: 1.4; margin-bottom: 22px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-yes {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #fff; border: none; border-radius: 50px;
+      padding: 13px 42px; font-size: 1.1rem;
+      font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 20px var(--glow);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 1px;
+    }
+    .btn-yes:hover { transform: scale(1.07); box-shadow: 0 10px 28px var(--glow); }
+    .btn-yes:active { transform: scale(0.97); }
+
+    .btn-no {
+      background: var(--white); color: var(--pink-dark);
+      border: 2px solid var(--pink);
+      border-radius: 50px; padding: 11px 34px;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer; position: absolute;
+      transition: box-shadow 0.1s;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px var(--glow);
+      z-index: 20;
+      user-select: none;
+    }
+
+    .buttons-area {
+      position: relative; width: 100%;
+      min-height: 130px; display: flex;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 16px;
+    }
+    .no-zone {
+      position: relative; width: 100%; height: 90px;
+    }
+
+    /* ===== PAGE 2 ===== */
+    .love-header {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.45rem; color: var(--pink-dark);
+      text-align: center; margin-bottom: 6px;
+      animation: fadeDown 0.8s ease;
+    }
+    .love-sub {
+      font-size: 0.8rem; color: #c06090;
+      text-align: center; margin-bottom: 18px;
+    }
+
+    /* "Ole lele" text */
+    .ole-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem; color: var(--pink-dark);
+      text-align: center; margin: 10px 0 6px;
+      animation: scaleIn 0.7s ease;
+    }
+    @keyframes scaleIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .ole-sub {
+      font-size: 1.5rem; text-align: center; margin-bottom: 16px;
+    }
+
+    /* ===== 360 CAROUSEL ===== */
+    .carousel-section {
+      width: 100%; max-width: 360px; margin-bottom: 20px;
+    }
+    .carousel-title {
+      text-align: center; font-size: 0.78rem;
+      color: var(--pink-dark); font-weight: 600;
+      letter-spacing: 1px; margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .ring-wrap {
+      perspective: 900px;
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .ring {
+      width: 140px; height: 140px;
+      transform-style: preserve-3d;
+      position: relative;
+      animation: spinRing 14s linear infinite;
+    }
+    .ring:hover { animation-play-state: paused; }
+
+    @keyframes spinRing {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(360deg); }
+    }
+
+    .ring-slot {
+      position: absolute; width: 130px; height: 130px;
+      border-radius: 16px; overflow: hidden;
+      border: 3px solid var(--pink-light);
+      box-shadow: 0 0 18px var(--glow);
+      top: 50%; left: 50%;
+      transform-origin: center center;
+      transition: box-shadow 0.3s;
+      background: var(--soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .ring-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
+
+    /* glow on front-facing slot */
+    .ring:hover .ring-slot { box-shadow: 0 0 30px var(--glow), 0 0 8px #fff; }
+
+    /* ===== ENVELOPE ===== */
+    .envelope-section {
+      width: 100%; max-width: 340px; text-align: center;
+      margin-bottom: 18px;
+    }
+    .env-wrap { position: relative; display: inline-block; cursor: pointer; }
+    .envelope {
+      font-size: 5rem;
+      display: block;
+      animation: envDrop 1.2s cubic-bezier(.22,1,.36,1) forwards;
+      transform: translateY(-80px); opacity: 0;
+      filter: drop-shadow(0 8px 18px var(--glow));
+    }
+    @keyframes envDrop {
+      0%   { transform: translateY(-80px); opacity: 0; }
+      70%  { transform: translateY(6px); opacity: 1; }
+      85%  { transform: translateY(-4px); }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .env-hint {
+      font-size: 0.72rem; color: var(--pink-dark);
+      margin-top: 6px; letter-spacing: 0.5px;
+    }
+
+    /* Letter Modal */
+    .letter-modal {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(255,100,160,0.18);
+      backdrop-filter: blur(5px);
+      align-items: center; justify-content: center;
+    }
+    .letter-modal.open { display: flex; }
+    .letter-card {
+      background: var(--white);
+      border-radius: 24px; padding: 30px 24px;
+      max-width: 320px; width: 90%;
+      box-shadow: 0 12px 50px var(--glow);
+      border: 2px solid var(--pink-light);
+      text-align: center;
+      animation: letterOpen 0.6s cubic-bezier(.22,1,.36,1);
+      position: relative;
+    }
+    @keyframes letterOpen {
+      0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .letter-close {
+      position: absolute; top: 10px; right: 14px;
+      background: none; border: none; font-size: 1.4rem;
+      cursor: pointer; color: var(--pink-dark);
+    }
+    .letter-emoji { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+    .letter-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem; color: var(--pink-dark);
+      line-height: 1.6; font-weight: 700;
+    }
+    .letter-names {
+      margin-top: 14px; font-size: 1rem;
+      color: #c06090; line-height: 1.8;
+    }
+
+    /* ===== BOTTOM GIF ===== */
+    .bottom-gif-box {
+      width: 100%; max-width: 300px;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 0 24px var(--glow);
+      border: 3px solid var(--pink-light);
+      margin: 6px 0 18px;
+      background: var(--soft);
+      min-height: 120px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bottom-gif-box img { width: 100%; display: block; border-radius: 16px; }
+
+    /* ===== MUSIC PLAYER ===== */
+    .music-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(90deg, var(--pink-light), var(--white));
+      border-top: 2px solid var(--pink-light);
+      padding: 8px 14px;
+      display: flex; align-items: center; gap: 10px;
+      z-index: 50; backdrop-filter: blur(8px);
+    }
+    .music-icon { font-size: 1.3rem; animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .music-label { font-size: 0.75rem; color: var(--pink-dark); font-weight: 600; flex: 1; }
+    .music-btn {
+      background: var(--pink); color: #fff; border: none;
+      border-radius: 50%; width: 34px; height: 34px;
+      font-size: 1rem; cursor: pointer;
+      box-shadow: 0 2px 10px var(--glow);
+      display: flex; align-items: center; justify-content: center;
+    }
+    audio { display: none; }
+
+    /* ===== SPARKLE ===== */
+    .sparkle {
+      position: fixed; pointer-events: none; z-index: 200;
+      font-size: 1.1rem; animation: sparkFly 0.8s ease forwards;
+    }
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+    }
+
+    /* hide music bar on page 1 */
+    .page1-active .music-bar { display: none; }
+
+    /* padding bottom for music bar */
+    #page2 { padding-bottom: 70px; }
+  </style>
+</head>
+<body class="page1-active">
+
+<!-- Floating Hearts Background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page active" id="page1">
+
+  <!-- TOP BADGE -->
+  <div class="top-badge">💌 Miss Tanvi Gupta 😗💌 &nbsp;|&nbsp; Sirf Tumhare Liye Kuch Khaas Hai ✨</div>
+
+  <!-- GIF 1 — tumhari pehli gif yahan lagao -->
+  <div class="gif-box" id="gifBox1">
+    <!--
+      === GIF 1 YAHAN LAGAO ===
+      Neeche wali line me src="549347944c2181d5448f7aeae239c666.gif" karo
+      Agar gif same folder me hai to sirf naam likhna:
+      <img src="cute1.gif" alt="cute gif"/>
+      
+      Agar online link hai:
+      <img src="https://link-to-your.gif" alt="cute gif"/>
+    -->
+    <img src="549347944c2181d5448f7aeae239c666.gif" alt="cute gif" onerror="this.style.display='none'; document.getElementById('gifPlaceholder1').style.display='block'"/>
+    <div class="gif-placeholder" id="gifPlaceholder1" style="display:none">🎀</div>
+  </div>
+
+  <!-- QUESTION CARD -->
+  <div class="question-card">
+    <span class="frog-emoji">🐸👈🏻</span>
+    <div class="question-text">Kya me pyaar nahi karta aap se? 💕</div>
+
+    <div class="buttons-area">
+      <button class="btn-yes" onclick="goToPage2()">✅ Yes</button>
+      <div class="no-zone" id="noZone">
+        <button class="btn-no" id="noBtn" onmouseenter="runAway()" ontouchstart="runAway()">❌ No</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page" id="page2">
+
+  <!-- TOP -->
+  <div class="top-badge" style="margin-bottom:8px">💌 Miss Tanvi Gupta 😗 &nbsp;·&nbsp; A Love Letter Just For You 🌸</div>
+
+  <!-- GIF 2 — page 2 ki upar wali gif -->
+  <div class="gif-box" id="gifBox2" style="margin-bottom:10px; max-width:300px">
+    <!--
+      === GIF 2 YAHAN LAGAO ===
+      <img src="f4cf111515c51d3e9faa2186e1432937.gif" alt="love gif"/>
+    -->
+    <img src="f4cf111515c51d3e9faa2186e1432937.gif" alt="love gif" onerror="this.style.display='none'; document.getElementById('gifPlaceholder2').style.display='block'"/>
+    <div class="gif-placeholder" id="gifPlaceholder2" style="display:none">💕</div>
+  </div>
+
+  <!-- OLE LELE TEXT -->
+  <div class="ole-text">Ole lele mera bacha 😘😁</div>
+  <div class="ole-sub">🐸 Aage Chale!</div>
+
+  <!-- 360 PHOTO CAROUSEL -->
+  <div class="carousel-section">
+    <div class="carousel-title">🫂🦥 rote nahi bacha </div>
+    <div class="ring-wrap">
+      <div class="ring" id="photoRing">
+        <!--
+          === 5 PHOTOS YAHAN LAGAO ===
+          Har slot me apni photo ka path do.
+          Default pe emoji hain, photo aane par replace ho jaenge.
+          
+          <img src="photo1.jpg"/> se replace karo neeche wale emojis ko.
+        -->
+        <div class="ring-slot" id="slot0"><img src="Tanvi 1.jpg"</div>
+        <div class="ring-slot" id="slot1"><img src="Tanvi 2.jpg"</div>
+        <div class="ring-slot" id="slot2"><img src="Tanvi 3.jpg"</div>
+        <div class="ring-slot" id="slot3"><img src="Tanvi 4.jpg"</div>
+        <div class="ring-slot" id="slot4"><img src="Tanvi 5.jpg"</div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:0.72rem;color:var(--pink-dark);margin-top:6px">Hover karo ghoomna rokne ke liye 🌀</div>
+  </div>
+
+  <!-- ENVELOPE -->
+  <div class="envelope-section">
+    <div class="carousel-title">💌 There is something special for you🐸👇🏻</div>
+    <div class="env-wrap" onclick="openLetter()">
+      <span class="envelope" id="envelope">✉️</span>
+      <div class="env-hint">Tap to open 👀 💌</div>
+    </div>
+  </div>
+
+  <!-- LOVE NAMES TEXT -->
+  <div style="text-align:center; margin-bottom:14px; line-height:2; font-family:'Dancing Script',cursive; color:var(--pink-dark); font-size:1.3rem">
+    🦥💗
+  </div>
+
+  <!-- BOTTOM GIF — page 2 ki neeche wali gif -->
+  <div class="bottom-gif-box">
+    <!--
+      === BOTTOM GIF YAHAN LAGAO ===
+      <img src="8e9cfa71bf1948610570fde1a7f4d7fc.gif" alt="bottom gif"/>
+    -->
+    <img src="8e9cfa71bf1948610570fde1a7f4d7fc.gif" alt="bottom gif" onerror="this.style.display='none'; document.getElementById('gifPlaceholder3').style.display='block'"/>
+    <div class="gif-placeholder" id="gifPlaceholder3" style="display:none">🌸</div>
+  </div>
+
+</div>
+
+<!-- ============ LETTER MODAL ============ -->
+<div class="letter-modal" id="letterModal" onclick="closeLetter(event)">
+  <div class="letter-card" onclick="event.stopPropagation()">
+    <button class="letter-close" onclick="closeLetter()">✕</button>
+    <span class="letter-emoji">💌</span>
+    <div class="letter-text">
+      Love You Baccha! 🐣 😘<br/>
+      Meri Chidkoli 🐣 🎀<br/>
+      Meri Tulsi 🌿<br/>
+      Mera Kuchu Puchu 😘<br/>
+      Meri Bhondu 🐥
+    </div>
+    <div class="letter-names">
+      &mdash; Sirf tumhara 💕<br/>
+      Har pal, har waqt ✨
+    </div>
+  </div>
+</div>
+
+<!-- ============ MUSIC PLAYER ============ -->
+<div class="music-bar" id="musicBar" style="display:none">
+  <div class="music-icon">🎵</div>
+  <div class="music-label"> Inaam 🐸🎵 🎶</div>
+  <audio id="bgMusic" loop>
+    <!--
+      === MUSIC YAHAN LAGAO ===
+      <source src="music1.mp3" type="audio/mpeg"/>
+      
+      Song same folder me rakhna aur naam yahan likhna.
+    -->
+    <source src="music1.mp3" type="audio/mpeg"/>
+  </audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+</div>
+
+<script>
+  /* ===== FLOATING HEARTS ===== */
+  const heartsBg = document.getElementById('heartsBg');
+  const emojis = ['💗','💕','🌸','✨','💖','🎀','🌷','💝','🐣','🌿'];
+  for(let i = 0; i < 22; i++){
+    const span = document.createElement('span');
+    span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100 + 'vw';
+    span.style.animationDuration = (6 + Math.random()*10) + 's';
+    span.style.animationDelay = (Math.random()*8) + 's';
+    span.style.fontSize = (1 + Math.random()*1.2) + 'rem';
+    heartsBg.appendChild(span);
+  }
+
+  /* ===== 360 RING SETUP ===== */
+  function setupRing(){
+    const slots = document.querySelectorAll('.ring-slot');
+    const count = slots.length; // 5
+    const radius = 120; // px — distance from center
+    slots.forEach((slot, i) => {
+      const angle = (360 / count) * i;
+      slot.style.transform = `translateX(-50%) translateY(-50%) rotateY(${angle}deg) translateZ(${radius}px)`;
+    });
+  }
+  setupRing();
+
+  /* ===== NO BUTTON RUNAWAY ===== */
+  const noBtn = document.getElementById('noBtn');
+  const noZone = document.getElementById('noZone');
+  let noMoves = 0;
+  const zoneW = 280, zoneH = 90;
+
+  function runAway(){
+    noMoves++;
+    // confined area: 60x60 center region of noZone
+    const maxX = zoneW - 90;
+    const maxY = zoneH - 42;
+    const newX = Math.random() * maxX;
+    const newY = Math.random() * maxY;
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top  = newY + 'px';
+    noBtn.style.right = 'auto';
+    noBtn.style.bottom = 'auto';
+    if(noMoves > 5){
+      noBtn.style.fontSize = '0.75rem';
+      noBtn.style.padding = '8px 20px';
+    }
+  }
+
+  /* ===== PAGE TRANSITION ===== */
+  function goToPage2(){
+    spawnSparkles();
+    document.getElementById('page1').classList.remove('active');
+    document.getElementById('page2').classList.add('active');
+    document.body.classList.remove('page1-active');
+    document.getElementById('musicBar').style.display = 'flex';
+    // auto-play music
+    setTimeout(()=>{
+      const audio = document.getElementById('bgMusic');
+      audio.play().then(()=>{
+        document.getElementById('musicBtn').textContent = '⏸';
+      }).catch(()=>{});
+    }, 400);
+  }
+
+  /* ===== SPARKLES ON YES ===== */
+  function spawnSparkles(){
+    const s = ['💕','✨','🌸','💗','🎀','🌷','💖','⭐'];
+    for(let i=0;i<14;i++){
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = s[Math.floor(Math.random()*s.length)];
+      el.style.left = (30+Math.random()*40)+'vw';
+      el.style.top  = (30+Math.random()*30)+'vh';
+      el.style.setProperty('--dx', (Math.random()*80-40)+'px');
+      el.style.setProperty('--dy', (Math.random()*-80-20)+'px');
+      el.style.animationDelay = (Math.random()*0.3)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 1000);
+    }
+  }
+
+  /* ===== LETTER ===== */
+  function openLetter(){
+    document.getElementById('letterModal').classList.add('open');
+  }
+  function closeLetter(e){
+    if(!e || e.target === document.getElementById('letterModal')){
+      document.getElementById('letterModal').classList.remove('open');
+    }
+  }
+
+  /* ===== MUSIC ===== */
+  function toggleMusic(){
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+    if(audio.paused){ audio.play(); btn.textContent='⏸'; }
+    else { audio.pause(); btn.textContent='▶'; }
+  }
+</script>
+</body>
+</html>
